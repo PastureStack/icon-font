@@ -62,7 +62,10 @@
   },
   "overrides": {
     "ttf2woff2": {
-      "node-gyp": "13.0.1"
+      "node-gyp": "13.2.0"
+    },
+    "svgicons2svgfont": {
+      "glob": "14.0.9"
     }
   },
   "allowScripts": {

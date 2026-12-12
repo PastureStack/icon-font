@@ -103,7 +103,7 @@ if (
 ) {
   throw new Error("Only the reviewed ttf2woff2 lifecycle script may be enabled");
 }
-if (packageJson.overrides?.ttf2woff2?.["node-gyp"] !== "13.0.1") {
+if (packageJson.overrides?.ttf2woff2?.["node-gyp"] !== "13.2.0") {
   throw new Error("ttf2woff2 must use the maintained Node 24-compatible node-gyp release");
 }
 if (
@@ -132,11 +132,11 @@ if (lifecycleScripts.join(",") !== "node_modules/ttf2woff2@8.0.1") {
 }
 
 const lockedVersion = (name) => packageLock.packages?.[`node_modules/${name}`]?.version;
-if (lockedVersion("node-gyp") !== "13.0.1" || lockedVersion("glob") !== "13.0.7") {
-  throw new Error("The native font build chain must use node-gyp 13 and glob 13");
+if (lockedVersion("node-gyp") !== "13.2.0" || lockedVersion("glob") !== "14.0.9") {
+  throw new Error("The native font build chain must use node-gyp 13 and glob 14");
 }
-if (lockedVersion("brace-expansion") !== "5.0.12") {
-  throw new Error("brace-expansion 5.x must remain at the fully patched 5.0.12 release");
+if (lockedVersion("brace-expansion") !== "5.1.4") {
+  throw new Error("brace-expansion 5.x must remain at the fully patched 5.1.4 release");
 }
 for (const obsolete of ["cacache", "make-fetch-happen", "ip-address"]) {
   if (lockedVersion(obsolete)) throw new Error(`Obsolete node-gyp 11 dependency remains: ${obsolete}`);
@@ -152,8 +152,8 @@ for (const [location, metadata] of undiciLocations) {
     throw new Error(`Installed undici differs from the lockfile at ${location}`);
   }
 }
-if (lockedVersion("tar") !== "7.5.24") {
-  throw new Error("tar must remain at the audited 7.5.24 release");
+if (lockedVersion("tar") !== "8.1.7") {
+  throw new Error("tar must remain at the audited 8.1.7 release");
 }
 const lucidePackage = JSON.parse(await readFile(path.join(root, "node_modules", "lucide-static", "package.json"), "utf8"));
 if (packageJson.devDependencies["lucide-static"] !== "1.34.0" || lucidePackage.version !== "1.34.0" || lucidePackage.license !== "ISC") {

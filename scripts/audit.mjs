@@ -132,7 +132,7 @@ if (lifecycleScripts.join(",") !== "node_modules/ttf2woff2@8.0.1") {
 }
 
 const lockedVersion = (name) => packageLock.packages?.[`node_modules/${name}`]?.version;
-if (lockedVersion("node-gyp") !== "13.0.1" || lockedVersion("glob") !== "13.0.6") {
+if (lockedVersion("node-gyp") !== "13.0.1" || lockedVersion("glob") !== "13.0.7") {
   throw new Error("The native font build chain must use node-gyp 13 and glob 13");
 }
 if (lockedVersion("brace-expansion") !== "5.0.12") {
@@ -152,8 +152,8 @@ for (const [location, metadata] of undiciLocations) {
     throw new Error(`Installed undici differs from the lockfile at ${location}`);
   }
 }
-if (lockedVersion("tar") !== "7.5.22") {
-  throw new Error("tar must remain at the audited 7.5.22 release");
+if (lockedVersion("tar") !== "7.5.24") {
+  throw new Error("tar must remain at the audited 7.5.24 release");
 }
 const lucidePackage = JSON.parse(await readFile(path.join(root, "node_modules", "lucide-static", "package.json"), "utf8"));
 if (packageJson.devDependencies["lucide-static"] !== "1.34.0" || lucidePackage.version !== "1.34.0" || lucidePackage.license !== "ISC") {

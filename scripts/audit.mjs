@@ -141,6 +141,17 @@ if (lockedVersion("brace-expansion") !== "5.0.12") {
 for (const obsolete of ["cacache", "make-fetch-happen", "ip-address"]) {
   if (lockedVersion(obsolete)) throw new Error(`Obsolete node-gyp 11 dependency remains: ${obsolete}`);
 }
+// Check the copy resolved by the native WOFF2 build, including nested installs.
+const undiciLocations = Object.entries(packageLock.packages).filter(([key]) =>
+  /(^|\/)node_modules\/undici$/.test(key)
+);
+if (!undiciLocations.length) throw new Error("Missing locked undici package for the native build");
+for (const [location, metadata] of undiciLocations) {
+  const installed = JSON.parse(await readFile(path.join(root, location, "package.json"), "utf8"));
+  if (installed.name !== "undici" || installed.version !== metadata.version) {
+    throw new Error(`Installed undici differs from the lockfile at ${location}`);
+  }
+}
 if (lockedVersion("tar") !== "7.5.22") {
   throw new Error("tar must remain at the audited 7.5.22 release");
 }

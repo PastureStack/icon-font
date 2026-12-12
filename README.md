@@ -15,6 +15,8 @@ npm ci
 npm test
 ```
 
+The audit compares installed copies of `undici` with the lockfile, including nested copies in the native build toolchain. Run `npm ci` again if they differ.
+
 Open `demo.html` after a successful build to inspect every glyph and alias. Publishing this source repository does not constitute a package or production release; repeat the web-console integration, legal and trademark review, public-history audit, and small-size visual checks before any release.
 
 ## Compatibility contract
